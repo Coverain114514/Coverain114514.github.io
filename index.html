@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Coverain — 海关稽查专业学生 / 游戏主播 &amp; AI</title>
+  <meta name="description" content="Coverain 的个人主页：上海海关学院海关稽查专业学生、抖音游戏主播，业余折腾 Web 前端与 AI 应用。这里记录我的项目、笔记和踩过的坑。">
+  <meta name="author" content="Coverain">
+  <meta name="theme-color" content="#04090a" id="themeColorMeta">
+
+  <!-- 社交分享卡片：上线后把 URL 换成你的正式域名 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coverain — 海关稽查专业学生 / 游戏主播 &amp; AI">
+  <meta property="og:description" content="把想法编译成网页，把好奇心保持在线。项目 / 笔记 / 关于我。">
+  <meta property="og:url" content="https://coverain114514.github.io/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 提前应用主题，避免刷新时闪白 -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get('theme') || localStorage.getItem('coverain:theme');
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Coverain",
+    "url": "https://coverain114514.github.io/",
+    "sameAs": [
+      "https://github.com/Coverain114514",
+      "https://www.douyin.com/user/MS4wLjABAAAAGc-YhmfcJw8dGyAQ52vNCt-h0yc15HkGMamcyLgAynsRAXi12V5iSw9BwtsjgdJJ"
+    ],
+    "jobTitle": "Student",
+    "description": "海关稽查专业学生，抖音游戏主播，业余前端与 AI 爱好者。",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "上海海关学院"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 背景装饰层 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ══════════════ 导航 ══════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="#top" aria-label="Coverain，回到顶部">
+        <span class="brand-mark" aria-hidden="true">~/</span>coverain<span class="brand-caret" aria-hidden="true">_</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#about"><span class="nav-num">01</span> about</a>
+        <a href="#projects"><span class="nav-num">02</span> projects</a>
+        <a href="#journey"><span class="nav-num">03</span> journey</a>
+        <a href="#life"><span class="nav-num">04</span> life</a>
+        <a href="#blog"><span class="nav-num">05</span> blog</a>
+        <a href="#contact"><span class="nav-num">06</span> contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button"
+                aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ══════════════ 首屏 ══════════════ -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal>
+            <span class="status-dot" aria-hidden="true"></span>
+            online · 欢迎来聊
+          </p>
+
+          <h1 data-reveal style="--d:.05s">
+            你好，我是<br>
+            <span class="hero-name">Coverain</span><span class="h1-caret" aria-hidden="true">_</span>
+          </h1>
+
+          <p class="hero-sub" data-reveal style="--d:.1s">
+            上海海关学院 · 海关稽查专业 · AI 应用 / 游戏工具 / 内容创作
+          </p>
+
+          <p class="hero-desc" data-reveal style="--d:.15s">
+            把想法编译成网页，把好奇心保持在线。
+            这里是我的数字花园：放项目、写笔记，也记录那些踩过又爬出来的坑。
+          </p>
+
+          <div class="hero-actions" data-reveal style="--d:.2s">
+            <a class="btn btn-primary" href="#projects">查看作品 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#contact">发封邮件</a>
+          </div>
+
+          <dl class="hero-stats" data-reveal style="--d:.25s">
+            <div><dt>projects</dt><dd id="statProjects">04</dd></div>
+            <div><dt>posts</dt><dd id="statPosts">03</dd></div>
+            <div><dt>likes</dt><dd id="statLikes">—</dd></div>
+          </dl>
+        </div>
+
+        <!-- 终端窗口：里面的内容由 js/main.js 逐字打出来 -->
+        <div class="hero-terminal" data-reveal style="--d:.15s">
+          <div class="term">
+            <div class="term-bar">
+              <span class="term-dot dot-red" aria-hidden="true"></span>
+              <span class="term-dot dot-yellow" aria-hidden="true"></span>
+              <span class="term-dot dot-green" aria-hidden="true"></span>
+              <span class="term-title">coverain@home: ~</span>
+            </div>
+
+            <div class="term-body">
+              <div class="term-lines" id="termLines" aria-hidden="true">
+                <p><span class="term-prompt">$</span> <span class="term-cmd">whoami</span></p>
+                <p class="term-out">coverain · 上海海关学院</p>
+                <p><span class="term-prompt">$</span> <span class="term-cmd">cat focus.txt</span></p>
+                <p class="term-out">Web / AI / DevTools</p>
+                <p><span class="term-prompt">$</span> <span class="term-cmd">status</span></p>
+                <p class="term-ok">● online · learning in public</p>
+                <p><span class="term-prompt">$</span> <span class="term-cmd">echo "welcome"</span></p>
+                <p class="term-out">welcome to my corner of the internet.</p>
+              </div>
+              <p class="sr-only">终端里的自我介绍：我是 Coverain，上海海关学院海关稽查专业学生。关注 Web、AI 和开发工具，目前在线，坚持公开学习。欢迎来到我的小角落。</p>
+              <div class="term-prompt-line" aria-hidden="true"><span class="term-prompt">$</span> <span class="term-caret"></span></div>
+            </div>
+          </div>
+          <p class="term-note">// 纯手写 HTML / CSS / JS，没有框架，没有构建</p>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="向下滚动到关于我">
+        <span>scroll</span><span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- ══════════════ 01 关于 ══════════════ -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-num">01</span>
+          <h2 id="aboutTitle"><span class="hash" aria-hidden="true">#</span> about</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </header>
+
+        <div class="about-grid">
+          <aside class="about-card" data-reveal>
+            <div class="avatar-wrap">
+              <img src="assets/avatar.svg" alt="Coverain 的霓虹终端风头像" width="280" height="280">
+            </div>
+            <dl class="about-meta">
+              <div><dt>NAME</dt><dd>Coverain</dd></div>
+              <div><dt>SCHOOL</dt><dd>上海海关学院 · 海关稽查</dd></div>
+              <div><dt>YEAR</dt><dd>2026 级 · 大一在读</dd></div>
+              <div><dt>FOCUS</dt><dd>Web 前端 · AI 应用 · 游戏工具</dd></div>
+            </dl>
+          </aside>
+
+          <div class="about-text" data-reveal style="--d:.1s">
+            <p class="code-comment">// 一段不太正经的自我介绍</p>
+            <p>
+              我是 Coverain，一个喜欢“让东西跑起来”的普通大学生。读的是海关稽查，但大部分课余时间都献给了代码。最早是从命令行开始折腾的，
+              后来一路摸到网页、脚本，再到一点点 AI。技术谈不上多深，但好奇心一直在线。
+            </p>
+            <p>
+              平时也在抖音做游戏实况和技术教学直播（墨楠君silence），剪视频、用 AI 折腾点东西。
+            </p>
+            <p>
+              比起堆技术名词，我更喜欢做能被人真正用到的<strong>小东西</strong>：
+              一个顺手的小工具、一个好看的个人页、一次把重复劳动自动化的脚本。
+              正在努力把“我想做”变成“能点开的链接”。
+            </p>
+            <p>
+              这个站点是我的实验田，也是我的公开笔记本。写得不专业，但都是真话。
+            </p>
+
+            <ul class="chips" aria-label="常用技术栈">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>Python</li>
+              <li>C++</li>
+              <li>Git</li>
+              <li>Linux</li>
+              <li>Figma</li>
+              <li>LLM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 02 项目 ══════════════ -->
+    <section class="section" id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-num">02</span>
+          <h2 id="projectsTitle"><span class="hash" aria-hidden="true">#</span> projects</h2>
+          <span class="section-line" aria-hidden="true"></span>
+          <p class="section-note">一些做过的、正在做的、以及准备做的</p>
+        </header>
+
+        <div class="proj-grid">
+          <article class="proj-card" data-reveal style="--d:.05s">
+            <div class="proj-top">
+              <span class="proj-num">01</span>
+              <span class="proj-type">个人项目 / Web</span>
+            </div>
+            <h3>个人主页 v1</h3>
+            <p>你正在看的就是它。零框架、零构建的纯静态站点，带深浅主题、文章系统，以及点赞和评论。</p>
+            <ul class="tags" aria-label="技术栈">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
+            </ul>
+            <div class="proj-links">
+              <a href="https://github.com/Coverain114514/Coverain114514.github.io" target="_blank" rel="noopener">源码 <span class="arr" aria-hidden="true">↗</span></a>
+              <a href="https://coverain114514.github.io/" target="_blank" rel="noopener">在线 <span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="proj-card" data-reveal style="--d:.1s">
+            <div class="proj-top">
+              <span class="proj-num">02</span>
+              <span class="proj-type">游戏服务 / 副业</span>
+            </div>
+            <h3>KARDS 竞技场代打</h3>
+            <p>帮 KARDS 玩家完成竞技场对局。研究当前环境、卡组节奏和留牌取舍，靠胜率吃饭。</p>
+            <ul class="tags" aria-label="方向">
+              <li>KARDS</li><li>对局策略</li><li>卡组理解</li>
+            </ul>
+          </article>
+
+          <article class="proj-card" data-reveal style="--d:.15s">
+            <div class="proj-top">
+              <span class="proj-num">03</span>
+              <span class="proj-type">个人项目 / AI</span>
+            </div>
+            <h3>情感分析与安抚</h3>
+            <p>一个先识别情绪、再生成安抚回复的小实验，探索 LLM 在共情这件事上的边界和分寸。</p>
+            <ul class="tags" aria-label="技术栈">
+              <li>Python</li><li>LLM</li><li>Prompt</li><li>情感计算</li>
+            </ul>
+          </article>
+
+          <article class="proj-card" data-reveal style="--d:.2s">
+            <div class="proj-top">
+              <span class="proj-num">04</span>
+              <span class="proj-type">工具项目 / 游戏</span>
+            </div>
+            <h3>KARDS 卡组推荐</h3>
+            <p>整理 KARDS 当前环境的强势卡组与上分思路，做成更容易查的推荐清单。</p>
+            <ul class="tags" aria-label="方向">
+              <li>KARDS</li><li>卡组构筑</li><li>数据整理</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 03 经历 ══════════════ -->
+    <section class="section" id="journey" aria-labelledby="journeyTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-num">03</span>
+          <h2 id="journeyTitle"><span class="hash" aria-hidden="true">#</span> journey</h2>
+          <span class="section-line" aria-hidden="true"></span>
+          <p class="section-note">随便记记，给未来的自己看</p>
+        </header>
+
+        <div class="journey-grid">
+          <ol class="timeline" data-reveal>
+            <li>
+              <span class="tl-date">2026.09</span>
+              <h3>入学 · 上海海关学院</h3>
+              <p>海关稽查专业，大一。开始把以前零散折腾的东西认真整理。</p>
+            </li>
+            <li>
+              <span class="tl-date">2026.10</span>
+              <h3>KARDS 项目开坑</h3>
+              <p>从竞技场代打到卡组推荐，慢慢把游戏里的经验变成能复用的小项目。</p>
+            </li>
+            <li>
+              <span class="tl-date">2026.11</span>
+              <h3>情感分析与安抚实验</h3>
+              <p>第一次认真研究 Prompt：怎么先接住情绪，再给建议。</p>
+            </li>
+            <li>
+              <span class="tl-date">2026.12</span>
+              <h3>上线这个主页</h3>
+              <p>决定不再把笔记烂在本地，开始公开记录。</p>
+            </li>
+          </ol>
+
+          <aside class="honors" data-reveal style="--d:.1s">
+            <h3 class="aside-title"><span class="hash" aria-hidden="true">#</span> honors</h3>
+            <ul class="honor-list">
+              <li><span class="honor-year">2026</span><span>香港城市大学（东莞）创客实践挑战营 · 最佳极客奖</span></li>
+              <li><span class="honor-year">竞赛</span><span>CSP-S 信息学竞赛复赛 二等奖 · GESP 4 级</span></li>
+              <li><span class="honor-year">考级</span><span>中国音乐协会小提琴十级</span></li>
+              <li><span class="honor-year">创作</span><span>抖音游戏主播 · 3000+ 粉丝</span></li>
+            </ul>
+
+            <h3 class="aside-title" style="margin-top:2.2rem"><span class="hash" aria-hidden="true">#</span> now</h3>
+            <ul class="now-list">
+              <li><span class="now-key">doing</span> 维护 KARDS 代打与卡组推荐</li>
+              <li><span class="now-key">playing</span> KARDS 竞技场</li>
+              <li><span class="now-key">learning</span> LLM 应用与前端工程化</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 04 生活 ══════════════ -->
+    <section class="section" id="life" aria-labelledby="lifeTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-num">04</span>
+          <h2 id="lifeTitle"><span class="hash" aria-hidden="true">#</span> life</h2>
+          <span class="section-line" aria-hidden="true"></span>
+          <p class="section-note">代码之外，我也是个正常人</p>
+        </header>
+
+        <div class="life-grid">
+          <div class="life-card" data-reveal>
+            <span class="life-icon" aria-hidden="true">◐</span>
+            <h3>在折腾</h3>
+            <p>旧设备、Linux 发行版、各种效率工具，拆了装装了拆。</p>
+          </div>
+          <div class="life-card" data-reveal style="--d:.08s">
+            <span class="life-icon" aria-hidden="true">◎</span>
+            <h3>在剪片</h3>
+            <p>抖音游戏实况剪辑 + 技术教学直播，账号「墨楠君silence」，顺手研究 AI 视频。</p>
+          </div>
+          <div class="life-card" data-reveal style="--d:.16s">
+            <span class="life-icon" aria-hidden="true">◇</span>
+            <h3>在打牌</h3>
+            <p>KARDS 竞技场常驻，研究环境、卡组和留牌，顺便靠这个接点单。</p>
+          </div>
+        </div>
+
+        <ul class="chips chips-lg" data-reveal style="--d:.1s" aria-label="兴趣爱好">
+          <li>KARDS</li>
+          <li>视频剪辑</li>
+          <li>游戏直播</li>
+          <li>AI 视频</li>
+          <li>独立开发</li>
+          <li>折腾硬件</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════ 05 博客 ══════════════ -->
+    <section class="section" id="blog" aria-labelledby="blogTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-num">05</span>
+          <h2 id="blogTitle"><span class="hash" aria-hidden="true">#</span> blog</h2>
+          <span class="section-line" aria-hidden="true"></span>
+          <p class="section-note">更新随缘 · 本地 <code>posts/*.md</code> 与云端文章自动合并 · <a href="#" id="openEditorLink" class="editor-link">写文章</a></p>
+        </header>
+
+        <div class="post-list" id="postList" aria-live="polite">
+          <p class="post-loading">loading posts…</p>
+          <noscript>
+            <p class="post-error">
+              文章列表需要 JavaScript 渲染。直接访问 <a href="posts/hello-world.md">posts/hello-world.md</a> 也能看原文。
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 06 联系 ══════════════ -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-num">06</span>
+          <h2 id="contactTitle"><span class="hash" aria-hidden="true">#</span> contact</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </header>
+
+        <div class="contact-panel" data-reveal>
+          <p class="code-comment">// 聊技术、聊产品、聊人生，或者只是打个招呼，都欢迎</p>
+          <a class="contact-mail" href="mailto:Coverain114514@outlook.com" id="contactMail">Coverain114514@outlook.com</a>
+          <!-- 换邮箱时记得同步修改下面按钮的 data-copy 和 js/config.js -->
+          <p class="contact-desc">
+            邮件我会认真看，只是回得可能有点慢。如果你也在折腾个人主页，特别欢迎来交流。
+          </p>
+
+          <div class="contact-actions">
+            <button class="btn btn-primary" type="button" data-copy="Coverain114514@outlook.com" id="copyMailBtn">复制邮箱</button>
+            <a class="btn btn-ghost" href="https://github.com/Coverain114514" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ul class="social-row" aria-label="其他社交账号">
+            <li><a href="https://github.com/Coverain114514" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.douyin.com/user/MS4wLjABAAAAGc-YhmfcJw8dGyAQ52vNCt-h0yc15HkGMamcyLgAynsRAXi12V5iSw9BwtsjgdJJ?from_tab_name=main" target="_blank" rel="noopener">抖音 · 墨楠君</a></li>
+            <!-- TODO：还有别的账号就照上面的格式加 <li><a href="...">名称</a></li> -->
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ 页脚 ══════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo"><span class="brand-mark" aria-hidden="true">~/</span>coverain<span class="brand-caret" aria-hidden="true">_</span></p>
+        <p class="footer-tagline">用 HTML、CSS 和一点好奇心手写。</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#blog">blog</a>
+        <a href="#contact">contact</a>
+      </nav>
+
+      <div class="footer-stats">
+        <span class="foot-stat" title="访问人数（不蒜子统计）">visitors <b id="busuanzi_value_site_uv">—</b></span>
+        <span class="foot-stat" title="访问量（不蒜子统计）">views <b id="busuanzi_value_site_pv">—</b></span>
+        <button class="site-like" id="siteLikeBtn" type="button" aria-pressed="false" title="喜欢这个站点就点一下">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg>
+          <span id="siteLikeCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Coverain</p>
+      <p class="footer-note">无框架 · 无追踪 · <a href="#top">回到顶部 ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- ══════════════ 云端博客编辑器 ══════════════ -->
+  <div class="modal" id="editorModal" hidden>
+    <div class="modal-backdrop" data-close="editor" aria-hidden="true"></div>
+    <section class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <button class="modal-close" id="editorClose" type="button" aria-label="关闭编辑器">×</button>
+
+      <header class="editor-head">
+        <p class="code-comment">// 云端博客编辑器</p>
+        <h2 id="editorTitle">写文章</h2>
+      </header>
+
+      <div class="editor-auth" id="editorAuth">
+        <p class="editor-desc">输入上传密码进入编辑器。文章会保存到 JSONBin，发布后所有访客可见。</p>
+        <form class="editor-login" id="editorLoginForm">
+          <label class="sr-only" for="editorPassword">上传密码</label>
+          <input type="password" id="editorPassword" autocomplete="current-password" placeholder="上传密码" required>
+          <button class="btn btn-primary btn-sm" type="submit">进入</button>
+        </form>
+        <p class="form-hint" id="editorAuthHint"></p>
+        <p class="editor-warning">⚠ 前端密码只能防止误操作，无法阻止懂技术的人直接调用接口。请勿用它保护敏感内容。</p>
+      </div>
+
+      <div class="editor-app" id="editorApp" hidden>
+        <div class="editor-toolbar">
+          <p class="form-hint" id="editorSyncState"></p>
+          <div class="editor-toolbar-btns">
+            <button class="btn btn-ghost btn-sm" type="button" id="newPostBtn">新建</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="editorLogout">退出</button>
+          </div>
+        </div>
+
+        <form class="editor-form" id="postForm" novalidate>
+          <div class="editor-grid">
+            <label class="field">
+              <span>标题 *</span>
+              <input type="text" id="postTitleInput" maxlength="80" required placeholder="给文章起个标题">
+            </label>
+            <label class="field">
+              <span>日期</span>
+              <input type="date" id="postDateInput">
+            </label>
+            <label class="field">
+              <span>标签</span>
+              <input type="text" id="postTagsInput" placeholder="KARDS, 教程（逗号分隔）">
+            </label>
+            <label class="field">
+              <span>摘要</span>
+              <input type="text" id="postSummaryInput" maxlength="120" placeholder="留空自动截取正文">
+            </label>
+          </div>
+          <label class="field">
+            <span>正文（Markdown）*</span>
+            <textarea id="postBodyInput" rows="12" required placeholder="支持标题、列表、代码块、表格、链接……&#10;&#10;## 小标题&#10;&#10;- 列表项&#10;- 用 **粗体** 强调"></textarea>
+          </label>
+          <div class="editor-actions">
+            <span class="form-hint" id="editorFormHint"></span>
+            <div class="editor-actions-btns">
+              <button class="btn btn-ghost btn-sm" type="button" id="previewBtn">预览</button>
+              <button class="btn btn-primary btn-sm" type="submit" id="savePostBtn">发布</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="editor-preview markdown" id="editorPreview" hidden></div>
+
+        <section class="editor-manage" aria-labelledby="cloudListTitle">
+          <h3 id="cloudListTitle">云端文章 <span class="comment-count" id="cloudCount">0</span></h3>
+          <ul class="cloud-post-list" id="cloudPostList"></ul>
+          <p class="form-hint" id="cloudEmpty">还没有云端文章，发布第一篇试试。</p>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════ 文章弹窗 ══════════════ -->
+  <div class="modal" id="postModal" hidden>
+    <div class="modal-backdrop" data-close="modal" aria-hidden="true"></div>
+    <article class="post-panel" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+      <button class="modal-close" id="postClose" type="button" aria-label="关闭文章">×</button>
+
+      <header class="post-head">
+        <p class="post-meta" id="postMeta"></p>
+        <h2 class="post-title" id="postTitle">文章</h2>
+        <ul class="tags post-tags" id="postTags"></ul>
+      </header>
+
+      <div class="post-body markdown" id="postBody"></div>
+
+      <div class="post-foot">
+        <button class="like-btn" id="postLikeBtn" type="button" aria-pressed="false">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg>
+          <span>点赞</span>
+          <span class="like-count" id="postLikeCount">0</span>
+        </button>
+        <span class="interaction-mode" id="interactionMode"></span>
+      </div>
+
+      <section class="comments" aria-labelledby="commentsTitle">
+        <h3 id="commentsTitle">评论 <span class="comment-count" id="commentCount">0</span></h3>
+        <p class="comments-empty" id="commentsEmpty">还没有评论，来抢个沙发？</p>
+        <ol class="comment-list" id="commentList"></ol>
+
+        <form class="comment-form" id="commentForm" novalidate>
+          <div class="form-row">
+            <label class="sr-only" for="commentName">昵称</label>
+            <input id="commentName" name="name" type="text" maxlength="24" placeholder="昵称（可留空，默认“匿名同学”）" autocomplete="nickname">
+          </div>
+          <label class="sr-only" for="commentText">评论内容</label>
+          <textarea id="commentText" name="text" rows="3" maxlength="500" required placeholder="说点什么…（纯文本，最多 500 字）"></textarea>
+          <div class="hp-wrap" aria-hidden="true">
+            <label for="commentHp">请勿填写</label>
+            <input id="commentHp" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-foot">
+            <span class="form-hint" id="formHint">评论会公开显示，请友善发言。</span>
+            <button class="btn btn-primary btn-sm" type="submit" id="commentSubmit">发送评论</button>
+          </div>
+        </form>
+      </section>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 不蒜子访问统计（免费、无账号）；脚本失效时页脚显示 — -->
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
