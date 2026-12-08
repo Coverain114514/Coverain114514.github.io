@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>内容编辑器 · Coverain</title>
+  <meta name="description" content="Coverain 的博客与卡组在线编辑器。">
+  <meta name="author" content="Coverain">
+  <meta name="theme-color" content="#04090a" id="themeColorMeta">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="内容编辑器 · Coverain">
+  <meta property="og:description" content="Coverain 的博客与卡组在线编辑器。">
+  <meta property="og:url" content="https://coverain114514.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get('theme') || localStorage.getItem('coverain:theme');
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <div class="brand-wrap" id="brandWrap">
+        <a class="brand" href="index.html" aria-label="Coverain，回到首页">
+          <span class="brand-mark" aria-hidden="true">~/</span>coverain<span class="brand-caret" aria-hidden="true">_</span>
+        </a>
+        <button class="brand-menu-toggle" id="brandMenuToggle" type="button"
+                aria-label="快捷菜单" aria-expanded="false" aria-controls="brandMenu">
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="brand-menu" id="brandMenu" aria-label="快捷菜单">
+          <p class="brand-menu-title">// quick access</p>
+          <a href="index.html"><span class="brand-menu-num">⌂</span>首页</a>
+          <a href="blog.html"><span class="brand-menu-num">✎</span>博客</a>
+          <a href="decks.html"><span class="brand-menu-num">▦</span>K牌卡组推荐</a>
+          <a href="tools.html"><span class="brand-menu-num">⚙</span>工具箱</a>
+          <a href="guestbook.html"><span class="brand-menu-num">✉</span>留言板</a>
+        </div>
+      </div>
+
+      <div class="nav-actions page-nav-actions">
+        <a class="page-back" href="index.html">← 返回首页</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section page-section editor-page-section" aria-labelledby="editorTitle">
+      <div class="container">
+        <section class="editor-panel editor-panel--page" id="editorPage">
+
+
+      <header class="editor-head">
+        <p class="code-comment">// 云端博客编辑器</p>
+        <h2 id="editorTitle">写文章</h2>
+      </header>
+
+      <div class="editor-auth" id="editorAuth">
+        <p class="editor-desc">输入上传密码进入编辑器。文章会保存到 JSONBin，发布后所有访客可见。</p>
+        <form class="editor-login" id="editorLoginForm">
+          <label class="sr-only" for="editorPassword">上传密码</label>
+          <input type="password" id="editorPassword" autocomplete="current-password" placeholder="上传密码" required>
+          <button class="btn btn-primary btn-sm" type="submit">进入</button>
+        </form>
+        <p class="form-hint" id="editorAuthHint"></p>
+        <p class="editor-warning">⚠ 前端密码只能防止误操作，无法阻止懂技术的人直接调用接口。请勿用它保护敏感内容。</p>
+      </div>
+
+      <div class="editor-app" id="editorApp" hidden>
+        <div class="editor-toolbar">
+          <p class="form-hint" id="editorSyncState"></p>
+          <div class="editor-toolbar-btns">
+            <button class="btn btn-ghost btn-sm" type="button" id="newPostBtn">新建</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="editorLogout">退出</button>
+          </div>
+        </div>
+
+        <div class="editor-tabs" role="tablist" aria-label="编辑器内容类型">
+          <button class="editor-tab is-active" id="tabPost" type="button" role="tab"
+                  aria-selected="true" aria-controls="editorPanePost" data-editor-tab="post">文章</button>
+          <button class="editor-tab" id="tabDeck" type="button" role="tab"
+                  aria-selected="false" aria-controls="editorPaneDeck" data-editor-tab="deck">卡组推荐</button>
+        </div>
+
+        <div class="editor-pane" id="editorPanePost">
+        <form class="editor-form" id="postForm" novalidate>
+          <div class="editor-grid">
+            <label class="field">
+              <span>标题 *</span>
+              <input type="text" id="postTitleInput" maxlength="80" required placeholder="给文章起个标题">
+            </label>
+            <label class="field">
+              <span>日期</span>
+              <input type="date" id="postDateInput">
+            </label>
+            <label class="field">
+              <span>标签</span>
+              <input type="text" id="postTagsInput" placeholder="KARDS, 教程（逗号分隔）">
+            </label>
+            <label class="field">
+              <span>摘要</span>
+              <input type="text" id="postSummaryInput" maxlength="120" placeholder="留空自动截取正文">
+            </label>
+          </div>
+          <label class="field">
+            <span>正文（Markdown）*</span>
+            <textarea id="postBodyInput" rows="12" required placeholder="支持标题、列表、代码块、表格、链接……&#10;&#10;## 小标题&#10;&#10;- 列表项&#10;- 用 **粗体** 强调"></textarea>
+          </label>
+          <div class="editor-actions">
+            <span class="form-hint" id="editorFormHint"></span>
+            <div class="editor-actions-btns">
+              <button class="btn btn-ghost btn-sm" type="button" id="insertImageBtn">插入图片</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="previewBtn">预览</button>
+              <button class="btn btn-primary btn-sm" type="submit" id="savePostBtn">发布</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="editor-preview markdown" id="editorPreview" hidden></div>
+
+        <section class="editor-manage" aria-labelledby="cloudListTitle">
+          <h3 id="cloudListTitle">云端文章 <span class="comment-count" id="cloudCount">0</span></h3>
+          <ul class="cloud-post-list" id="cloudPostList"></ul>
+          <p class="form-hint" id="cloudEmpty">还没有云端文章，发布第一篇试试。</p>
+        </section>
+        </div>
+
+        <div class="editor-pane" id="editorPaneDeck" hidden>
+          <form class="editor-form" id="deckForm" novalidate>
+            <div class="editor-grid">
+              <label class="field">
+                <span>卡组名 *</span>
+                <input type="text" id="deckTitleInput" maxlength="60" required placeholder="例如：德美控制">
+              </label>
+              <label class="field">
+                <span>阵营</span>
+                <select id="deckFactionInput">
+                  <option value="德国">德国</option>
+                  <option value="苏联">苏联</option>
+                  <option value="美国">美国</option>
+                  <option value="英国">英国</option>
+                  <option value="日本">日本</option>
+                  <option value="法国">法国</option>
+                  <option value="意大利">意大利</option>
+                  <option value="其他">其他</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>流派</span>
+                <input type="text" id="deckArchetypeInput" maxlength="40" placeholder="快攻 / 中速 / 控制 / 组合技">
+              </label>
+              <label class="field">
+                <span>一句话简介</span>
+                <input type="text" id="deckSummaryInput" maxlength="120" placeholder="这套牌靠什么赢">
+              </label>
+            </div>
+            <label class="field">
+              <span>卡组代码（可选，卡组页会在代码下方自动生成图片）</span>
+              <textarea id="deckCodeInput" rows="3" placeholder="%%5a|jvpy;j3xAyc;czydj1bPmI;ggbKpEy6"></textarea>
+            </label>
+            <label class="field">
+              <span>卡组图片链接（可选，优先直接显示）</span>
+              <input type="text" id="deckImageInput" placeholder="https://example.com/deck.png">
+            </label>
+            <label class="field">
+              <span>卡表</span>
+              <textarea id="deckCardsInput" rows="8" placeholder="每行一张卡，例如：&#10;3x 闪电战&#10;2x 沙漠之狐"></textarea>
+            </label>
+            <label class="field">
+              <span>思路 / 换牌</span>
+              <textarea id="deckTipsInput" rows="4" placeholder="留牌、对阵思路、可替换卡位……"></textarea>
+            </label>
+            <div class="editor-actions">
+              <span class="form-hint" id="deckFormHint"></span>
+              <div class="editor-actions-btns">
+                <button class="btn btn-ghost btn-sm" type="button" id="deckNewBtn">新建卡组</button>
+                <button class="btn btn-primary btn-sm" type="submit" id="saveDeckBtn">保存卡组</button>
+              </div>
+            </div>
+          </form>
+
+          <section class="editor-manage" aria-labelledby="deckListTitle">
+            <h3 id="deckListTitle">云端卡组 <span class="comment-count" id="deckCount">0</span></h3>
+            <ul class="cloud-post-list" id="deckEditorList"></ul>
+            <p class="form-hint" id="deckEmptyEditor">还没有卡组，保存第一套试试。</p>
+          </section>
+        </div>
+      </div>
+    
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo"><span class="brand-mark" aria-hidden="true">~/</span>coverain<span class="brand-caret" aria-hidden="true">_</span></p>
+        <p class="footer-tagline">用 HTML、CSS 和一点好奇心手写。</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">home</a>
+        <a href="blog.html">blog</a>
+        <a href="decks.html">decks</a>
+        <a href="tools.html">tools</a>
+        <a href="guestbook.html">guestbook</a>
+        <a href="index.html#contact">contact</a>
+      </nav>
+
+      <div class="footer-stats">
+        <span class="foot-stat" title="访问人数（不蒜子统计）">visitors <b id="busuanzi_value_site_uv">—</b></span>
+        <span class="foot-stat" title="访问量（不蒜子统计）">views <b id="busuanzi_value_site_pv">—</b></span>
+        <button class="site-like" id="siteLikeBtn" type="button" aria-pressed="false" title="喜欢这个站点就点一下">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg>
+          <span id="siteLikeCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Coverain</p>
+      <p class="footer-note">无框架 · 无追踪 · <a href="#top">回到顶部 ↑</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
